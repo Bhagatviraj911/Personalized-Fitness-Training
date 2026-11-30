@@ -1,0 +1,87 @@
+<!--
+  File: index.html
+  Purpose: Public landing page introducing FitTrack with hero section, SVG illustration, 6 feature cards, and footer.
+  Uses: css/style.css, js/common.js
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitTrack - Personalized Fitness Training</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Train Smarter with FitTrack</h1>
+        <p class="muted">
+          Personalized workout tracking, weekly scheduling, BMI monitoring, and coach oversight
+          in one lightweight fitness portal.
+        </p>
+        <div class="row-actions" style="margin-top: 1.25rem;">
+          <a href="auth.html" class="btn">Login / Get Started</a>
+          <a href="auth.html?tab=register" class="btn btn-secondary">Create Account</a>
+        </div>
+      </div>
+
+      <!-- Inline SVG fitness chart and dumbbell illustration -->
+      <svg class="hero-svg" viewBox="0 0 360 240" role="img" aria-label="Fitness progress chart and dumbbell illustration">
+        <rect x="10" y="10" width="340" height="220" rx="16" fill="#181b22" stroke="#2a2f3a" stroke-width="2" />
+        <rect x="45" y="140" width="32" height="60" rx="6" fill="#2a2f3a" />
+        <rect x="95" y="110" width="32" height="90" rx="6" fill="#2a2f3a" />
+        <rect x="145" y="85" width="32" height="115" rx="6" fill="#b6ff3b" />
+        <rect x="195" y="65" width="32" height="135" rx="6" fill="#b6ff3b" />
+        <circle cx="290" cy="80" r="32" fill="none" stroke="#b6ff3b" stroke-width="6" />
+        <text x="290" y="86" text-anchor="middle" fill="#e8eaf0" font-size="14" font-weight="bold">FIT</text>
+        <rect x="250" y="150" width="80" height="12" rx="6" fill="#e8eaf0" />
+        <rect x="242" y="138" width="14" height="36" rx="4" fill="#b6ff3b" />
+        <rect x="324" y="138" width="14" height="36" rx="4" fill="#b6ff3b" />
+      </svg>
+    </section>
+
+    <section aria-labelledby="features-heading">
+      <h2 id="features-heading">Core Features</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Personalized Dashboard</h3>
+          <p class="muted">Track today's workouts, active streaks, and a 6-week SVG progress chart.</p>
+        </article>
+        <article class="card">
+          <h3>Exercise Library</h3>
+          <p class="muted">Search and filter curated exercises by muscle group and difficulty.</p>
+        </article>
+        <article class="card">
+          <h3>Workout Logs</h3>
+          <p class="muted">Record sets, reps, weight, duration, and live status updates.</p>
+        </article>
+        <article class="card">
+          <h3>Weekly Planner</h3>
+          <p class="muted">Auto-generate a balanced weekly schedule tailored to your goal and level.</p>
+        </article>
+        <article class="card">
+          <h3>BMI &amp; Weight History</h3>
+          <p class="muted">Monitor BMI category badges, calorie targets, and weight progress over time.</p>
+        </article>
+        <article class="card">
+          <h3>Staff &amp; Admin Panel</h3>
+          <p class="muted">Role-based portal for trainers to update member workouts and manage users.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FitTrack &mdash; Built by team <strong>web miners</strong> (CSE326 Internet Programming)</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    // Render public navigation bar on landing page load.
+    document.addEventListener("DOMContentLoaded", () => buildNavbar("index.html"));
+  </script>
+</body>
+</html>

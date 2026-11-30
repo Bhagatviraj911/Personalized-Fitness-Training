@@ -1,0 +1,39 @@
+<!--
+  File: planner.html
+  Purpose: Weekly workout planner (Monday-Sunday) with auto-plan generator and Add to Log action.
+  Uses: css/style.css, js/common.js, js/planner.js
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitTrack - Weekly Planner</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="page-header">
+      <div>
+        <h1>Weekly Workout Planner</h1>
+        <p class="muted" id="planner-profile-info"></p>
+      </div>
+      <div class="row-actions">
+        <button type="button" id="generate-plan-btn" class="btn">Generate my plan</button>
+        <button type="button" id="apply-plan-btn" class="btn btn-secondary">Add this week to my log</button>
+      </div>
+    </section>
+
+    <section id="planner-grid" class="planner-grid" aria-label="Weekly schedule Monday to Sunday"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FitTrack &mdash; Team web miners</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/planner.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!--
+  File: workouts.html
+  Purpose: Exercise library with search/filter and workout log table with add, edit, delete, status, and totals.
+  Uses: css/style.css, js/common.js, js/workouts.js
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitTrack - Workouts &amp; Exercises</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="page-header">
+      <h1>Workouts &amp; Exercise Library</h1>
+    </section>
+
+    <!-- Totals Summary -->
+    <section class="grid-3" style="margin-bottom: 1.5rem;">
+      <article class="card">
+        <p class="muted">Completed Workouts</p>
+        <p class="stat-value" id="total-completed">0</p>
+      </article>
+      <article class="card">
+        <p class="muted">Total Completed Minutes</p>
+        <p class="stat-value" id="total-minutes">0</p>
+      </article>
+      <article class="card">
+        <p class="muted">Estimated Calories Burned</p>
+        <p class="stat-value" id="total-calories">0 kcal</p>
+      </article>
+    </section>
+
+    <!-- Add / Edit Workout Form -->
+    <section class="card" style="margin-bottom: 1.5rem;">
+      <h2 id="workout-form-title">Add Workout to Log</h2>
+      <form id="workout-form" novalidate>
+        <input type="hidden" id="edit-workout-id">
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="wo-exercise">Exercise</label>
+            <select id="wo-exercise" required></select>
+          </div>
+          <div class="form-group">
+            <label for="wo-date">Date</label>
+            <input type="date" id="wo-date" required>
+            <small class="error-text" id="wo-date-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="wo-status">Status</label>
+            <select id="wo-status">
+              <option value="Planned">Planned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Completed">Completed</option>
+              <option value="Skipped">Skipped</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="form-group">
+            <label for="wo-sets">Sets (1-20)</label>
+            <input type="number" id="wo-sets" min="1" max="20" value="3" required>
+            <small class="error-text" id="wo-sets-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="wo-reps">Reps (1-100)</label>
+            <input type="number" id="wo-reps" min="1" max="100" value="12" required>
+            <small class="error-text" id="wo-reps-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="wo-weight">Weight kg (0-300)</label>
+            <input type="number" id="wo-weight" min="0" max="300" step="0.5" value="0" required>
+            <small class="error-text" id="wo-weight-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="wo-duration">Duration min (1-300)</label>
+            <input type="number" id="wo-duration" min="1" max="300" value="20" required>
+            <small class="error-text" id="wo-duration-error"></small>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button type="submit" class="btn" id="wo-submit-btn">Save Workout</button>
+          <button type="button" class="btn btn-secondary hidden" id="wo-cancel-btn">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Exercise Library -->
+    <section style="margin-bottom: 2rem;">
+      <h2>Exercise Library</h2>
+      <div class="grid-3" style="margin-bottom: 1rem;">
+        <div class="form-group">
+          <label for="ex-search">Search Exercise</label>
+          <input type="search" id="ex-search" placeholder="Search by name...">
+        </div>
+        <div class="form-group">
+          <label for="ex-muscle">Muscle Group</label>
+          <select id="ex-muscle">
+            <option value="all">All Muscle Groups</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ex-difficulty">Difficulty</label>
+          <select id="ex-difficulty">
+            <option value="all">All Difficulties</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+      </div>
+      <div id="exercise-cards" class="grid-3"></div>
+    </section>
+
+    <!-- Workout Log Table -->
+    <section>
+      <h2>My Workout Log</h2>
+      <div class="grid-2" style="margin-bottom: 1rem;">
+        <div class="form-group">
+          <label for="log-search">Search Log</label>
+          <input type="search" id="log-search" placeholder="Filter by exercise name...">
+        </div>
+        <div class="form-group">
+          <label for="log-status-filter">Filter by Status</label>
+          <select id="log-status-filter">
+            <option value="all">All Statuses</option>
+            <option value="Planned">Planned</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Skipped">Skipped</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Exercise</th>
+              <th>Sets x Reps</th>
+              <th>Weight</th>
+              <th>Duration</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="workout-log-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FitTrack &mdash; Team web miners</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/workouts.js"></script>
+</body>
+</html>

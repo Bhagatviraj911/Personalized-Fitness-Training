@@ -1,0 +1,123 @@
+<!--
+  File: auth.html
+  Purpose: Combined Login and Registration page with two tabs and live form validation.
+  Uses: css/style.css, js/common.js
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitTrack - Login &amp; Register</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="navbar-container"></div>
+
+  <main>
+    <section class="card auth-box" aria-label="Authentication">
+      <div class="tab-bar">
+        <button type="button" id="tab-login" class="btn tab-btn">Login</button>
+        <button type="button" id="tab-register" class="btn btn-secondary tab-btn">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" novalidate>
+        <h1>Welcome Back</h1>
+        <p class="muted" style="margin-bottom: 1rem;">
+          Demo: member@fittrack.com / Member@123 | staff@fittrack.com / Staff@123 | admin@fittrack.com / Admin@123
+        </p>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required placeholder="you@fittrack.com">
+          <small class="error-text" id="login-email-error"></small>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="Enter password">
+          <small class="error-text" id="login-password-error"></small>
+        </div>
+        <button type="submit" class="btn">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="hidden" novalidate>
+        <h1>Create Member Account</h1>
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" required placeholder="e.g. Riya Sharma">
+          <small class="error-text" id="reg-name-error"></small>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" required placeholder="riya@example.com">
+          <small class="error-text" id="reg-email-error"></small>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" required placeholder="Min 8 chars">
+            <small class="error-text" id="reg-password-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="reg-confirm">Confirm Password</label>
+            <input type="password" id="reg-confirm" required placeholder="Repeat password">
+            <small class="error-text" id="reg-confirm-error"></small>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="reg-age">Age (13-90)</label>
+            <input type="number" id="reg-age" min="13" max="90" required>
+            <small class="error-text" id="reg-age-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="reg-height">Height (cm)</label>
+            <input type="number" id="reg-height" min="100" max="250" required>
+            <small class="error-text" id="reg-height-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="reg-weight">Weight (kg)</label>
+            <input type="number" id="reg-weight" min="25" max="300" step="0.1" required>
+            <small class="error-text" id="reg-weight-error"></small>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="reg-goal">Fitness Goal</label>
+            <select id="reg-goal">
+              <option value="fat loss">Fat Loss</option>
+              <option value="muscle gain">Muscle Gain</option>
+              <option value="endurance">Endurance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reg-level">Experience Level</label>
+            <select id="reg-level">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn">Register</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>FitTrack &mdash; Team web miners</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    // Build navbar and open register tab if ?tab=register is in the URL.
+    document.addEventListener("DOMContentLoaded", () => {
+      buildNavbar("auth.html");
+      if (window.location.search.includes("tab=register")) {
+        document.getElementById("tab-register").click();
+      }
+    });
+  </script>
+</body>
+</html>
