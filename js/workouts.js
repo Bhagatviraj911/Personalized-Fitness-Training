@@ -1,14 +1,9 @@
-/*
- * File: js/workouts.js
- * Purpose: Handles exercise library search/filter, adding/editing/deleting workout logs, status updates, and totals.
- * Used by: workouts.html
- */
+
 
 let allExercises = [];
 let activeMember = null;
 
-/* ===== Exercise Library ===== */
-// Populate exercise select dropdowns and muscle group filter options.
+
 function populateExerciseOptions(exercises) {
   const select = document.getElementById("wo-exercise");
   const muscleFilter = document.getElementById("ex-muscle");
@@ -22,7 +17,7 @@ function populateExerciseOptions(exercises) {
     muscles.map((m) => "<option value='" + m + "'>" + m + "</option>").join("");
 }
 
-// Filter and render exercise cards based on name, muscle group, and difficulty.
+
 function renderExerciseCards() {
   const query = document.getElementById("ex-search").value.trim().toLowerCase();
   const muscle = document.getElementById("ex-muscle").value;
@@ -49,7 +44,7 @@ function renderExerciseCards() {
   });
 }
 
-// Pre-select an exercise in the workout form and scroll up to it.
+
 function selectExerciseForForm(exerciseName) {
   resetWorkoutForm();
   document.getElementById("wo-exercise").value = exerciseName;
@@ -57,8 +52,7 @@ function selectExerciseForForm(exerciseName) {
   document.getElementById("wo-sets").focus();
 }
 
-/* ===== Workout Log CRUD & Totals ===== */
-// Calculate and display completed workouts, total minutes, and calories burned.
+
 function renderWorkoutTotals(userWorkouts) {
   const completed = userWorkouts.filter((w) => w.status === "Completed");
   const totalMinutes = completed.reduce((sum, w) => sum + Number(w.durationMin), 0);
@@ -72,7 +66,7 @@ function renderWorkoutTotals(userWorkouts) {
   document.getElementById("total-calories").textContent = Math.round(totalCalories) + " kcal";
 }
 
-// Render the filtered workout log table with status dropdown, edit, and delete buttons.
+
 function renderWorkoutTable() {
   const allWorkouts = getStorageItem("workouts", []).filter((w) => w.userId === activeMember.id);
   renderWorkoutTotals(allWorkouts);
@@ -90,7 +84,7 @@ function renderWorkoutTable() {
   bindTableRowEvents();
 }
 
-// Create HTML markup for one workout table row.
+
 function buildWorkoutRowHtml(w) {
   const statuses = ["Planned", "In Progress", "Completed", "Skipped"];
   const options = statuses.map((st) => "<option value='" + st + "'" + (st === w.status ? " selected" : "") + ">" + st + "</option>").join("");
@@ -102,7 +96,7 @@ function buildWorkoutRowHtml(w) {
     "<button type='button' class='btn btn-danger btn-sm del-wo-btn' data-id='" + w.id + "'>Delete</button></td></tr>";
 }
 
-// Attach change and click listeners to table row controls.
+
 function bindTableRowEvents() {
   document.querySelectorAll(".status-select").forEach((sel) => {
     sel.addEventListener("change", () => updateWorkoutStatus(sel.dataset.id, sel.value));
@@ -115,7 +109,7 @@ function bindTableRowEvents() {
   });
 }
 
-// Validate workout form inputs and create or update a workout record.
+
 function handleWorkoutSubmit(event) {
   event.preventDefault();
   const dateVal = document.getElementById("wo-date").value;
@@ -152,7 +146,7 @@ function handleWorkoutSubmit(event) {
   showToast(editId ? "Workout updated." : "Workout added.", false);
 }
 
-// Load an existing workout into the form for editing.
+
 function startEditWorkout(workoutId) {
   const w = getStorageItem("workouts", []).find((item) => item.id === workoutId && item.userId === activeMember.id);
   if (!w) return;
@@ -169,7 +163,7 @@ function startEditWorkout(workoutId) {
   document.getElementById("workout-form").scrollIntoView({ behavior: "smooth" });
 }
 
-// Clear edit mode and reset the workout form back to defaults.
+
 function resetWorkoutForm() {
   document.getElementById("edit-workout-id").value = "";
   document.getElementById("wo-date").value = getRelativeDateISO(0);
@@ -182,7 +176,7 @@ function resetWorkoutForm() {
   document.getElementById("wo-cancel-btn").classList.add("hidden");
 }
 
-// Change the status of a logged workout directly from the table dropdown.
+
 function updateWorkoutStatus(workoutId, newStatus) {
   const workouts = getStorageItem("workouts", []);
   const target = workouts.find((w) => w.id === workoutId && w.userId === activeMember.id);
@@ -193,7 +187,7 @@ function updateWorkoutStatus(workoutId, newStatus) {
   showToast("Status updated to " + newStatus + ".", false);
 }
 
-// Confirm with the user and delete a workout record from localStorage.
+
 function deleteWorkout(workoutId) {
   if (!window.confirm("Delete this workout from your log?")) return;
   const remaining = getStorageItem("workouts", []).filter((w) => !(w.id === workoutId && w.userId === activeMember.id));
@@ -202,7 +196,7 @@ function deleteWorkout(workoutId) {
   showToast("Workout deleted.", false);
 }
 
-// Initialize workouts page: role check, fetch exercises, bind filters and form.
+
 document.addEventListener("DOMContentLoaded", () => {
   activeMember = requireRole(["member"]);
   if (!activeMember) return;
