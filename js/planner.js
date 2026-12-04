@@ -1,15 +1,10 @@
-/*
- * File: js/planner.js
- * Purpose: Manages the Monday-Sunday workout planner, rule-based plan generation, and adding the week to logs.
- * Used by: planner.html
- */
+
 
 const WEEK_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 let plannerExercises = [];
 let activeUser = null;
 
-/* ===== Plan Storage Helpers ===== */
-// Get the current user's weekly plan object or create an empty 7-day plan.
+
 function getUserPlan() {
   const plans = getStorageItem("plans", []);
   let plan = plans.find((p) => p.userId === activeUser.id);
@@ -23,7 +18,7 @@ function getUserPlan() {
   return plan;
 }
 
-// Save updated days object for the current user's weekly plan.
+
 function saveUserPlan(daysObj) {
   const plans = getStorageItem("plans", []);
   const idx = plans.findIndex((p) => p.userId === activeUser.id);
@@ -32,8 +27,7 @@ function saveUserPlan(daysObj) {
   setStorageItem("plans", plans);
 }
 
-/* ===== Render Weekly Grid ===== */
-// Render all seven day cards with exercise dropdowns, add buttons, and remove buttons.
+
 function renderPlannerGrid() {
   const plan = getUserPlan();
   const optionsHtml = plannerExercises.map((ex) => "<option value='" + ex.name + "'>" + ex.name + "</option>").join("");
@@ -55,7 +49,7 @@ function renderPlannerGrid() {
   bindPlannerCardEvents();
 }
 
-// Attach click handlers for adding and removing exercises in each day box.
+
 function bindPlannerCardEvents() {
   document.querySelectorAll(".add-day-btn").forEach((btn) => {
     btn.addEventListener("click", () => addExerciseToDay(btn.dataset.day));
@@ -65,7 +59,7 @@ function bindPlannerCardEvents() {
   });
 }
 
-// Append the selected exercise to a weekday and persist to localStorage.
+
 function addExerciseToDay(dayName) {
   const selected = document.getElementById("select-" + dayName).value;
   if (!selected) return;
@@ -76,7 +70,7 @@ function addExerciseToDay(dayName) {
   showToast("Added " + selected + " to " + dayName + ".", false);
 }
 
-// Remove one exercise by index from a weekday and re-render.
+
 function removeExerciseFromDay(dayName, itemIndex) {
   const plan = getUserPlan();
   plan.days[dayName].splice(itemIndex, 1);
@@ -84,17 +78,16 @@ function removeExerciseFromDay(dayName, itemIndex) {
   renderPlannerGrid();
 }
 
-/* ===== Auto-Generator & Log Export ===== */
-// Generate a weekly plan using simple if/else rules for level (days) and goal (exercise types).
+
 function generateRecommendedPlan() {
-  // Rule 1: Pick active days by experience level, leaving rest days in between.
+
   let workoutDays = ["Monday", "Wednesday", "Friday"];
   if (activeUser.level === "intermediate") {
     workoutDays = ["Monday", "Tuesday", "Thursday", "Saturday"];
   } else if (activeUser.level === "advanced") {
     workoutDays = ["Monday", "Tuesday", "Wednesday", "Friday", "Saturday"];
   }
-  // Rule 2: Pick exercise pool based on the user's fitness goal.
+
   let pool = [];
   if (activeUser.goal === "fat loss") {
     pool = plannerExercises.filter((ex) => ex.muscleGroup === "Cardio" || ex.muscleGroup === "Core" || ex.muscleGroup === "Full Body");
@@ -117,7 +110,7 @@ function generateRecommendedPlan() {
   showToast("Generated " + workoutDays.length + "-day " + activeUser.goal + " plan!", false);
 }
 
-// Find the real upcoming YYYY-MM-DD date within the next 7 days matching a weekday name.
+
 function getUpcomingDateForWeekday(dayName) {
   const jsDayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   for (let offset = 0; offset < 7; offset += 1) {
@@ -129,7 +122,7 @@ function getUpcomingDateForWeekday(dayName) {
   return getRelativeDateISO(0);
 }
 
-// Copy all exercises in the current weekly plan into the user's workout log as Planned.
+
 function addWeekToWorkoutLog() {
   const plan = getUserPlan();
   const workouts = getStorageItem("workouts", []);
@@ -156,7 +149,7 @@ function addWeekToWorkoutLog() {
   showToast("Added " + addedCount + " planned workouts to your log!", false);
 }
 
-// Initialize planner page after checking member access and loading exercises.
+
 document.addEventListener("DOMContentLoaded", () => {
   activeUser = requireRole(["member"]);
   if (!activeUser) return;
