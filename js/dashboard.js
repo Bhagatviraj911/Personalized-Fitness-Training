@@ -1,11 +1,4 @@
-/*
- * File: js/dashboard.js
- * Purpose: Powers the member dashboard: greeting, stats, today's workouts, streak, SVG chart, and weight history.
- * Used by: dashboard.html
- */
 
-/* ===== Greeting & Metrics ===== */
-// Display a time-of-day greeting using the Date object and user name.
 function renderGreeting(user) {
   const hour = new Date().getHours();
   let period = "Good evening";
@@ -15,7 +8,7 @@ function renderGreeting(user) {
   document.getElementById("goal-summary").textContent = "Goal: " + user.goal + " | Level: " + user.level;
 }
 
-// Compute consecutive days ending today (or yesterday) with at least one Completed workout.
+
 function calculateStreak(userWorkouts) {
   const completedDates = [];
   userWorkouts.forEach((w) => {
@@ -32,7 +25,7 @@ function calculateStreak(userWorkouts) {
   return streak;
 }
 
-// Count workouts completed within the current Monday-to-Sunday week.
+
 function countCompletedThisWeek(userWorkouts) {
   const now = new Date();
   const dayIndex = (now.getDay() + 6) % 7;
@@ -41,7 +34,7 @@ function countCompletedThisWeek(userWorkouts) {
   return userWorkouts.filter((w) => w.status === "Completed" && w.date >= mondayISO && w.date <= sundayISO).length;
 }
 
-// Return BMI value and category badge class from height (cm) and weight (kg).
+
 function getBmiDetails(heightCm, weightKg) {
   const meters = heightCm / 100;
   const bmi = Number((weightKg / (meters * meters)).toFixed(1));
@@ -51,7 +44,7 @@ function getBmiDetails(heightCm, weightKg) {
   return { bmi: bmi, label: "Obese", badgeClass: "badge-obese" };
 }
 
-// Populate the 4 dashboard summary cards using workouts and weight entries.
+
 function renderSummaryStats(user, userWorkouts, userWeights) {
   const latestWeight = userWeights.length > 0 ? userWeights[0].weightKg : user.weightKg;
   const bmiInfo = getBmiDetails(user.heightCm, latestWeight);
@@ -64,8 +57,7 @@ function renderSummaryStats(user, userWorkouts, userWeights) {
   badge.className = "badge " + bmiInfo.badgeClass;
 }
 
-/* ===== Today's Workouts & SVG Chart ===== */
-// Render today's workouts list with a quick Mark Completed action button.
+
 function renderTodayWorkouts(userWorkouts, currentUser) {
   const container = document.getElementById("today-workouts-list");
   const todayISO = getRelativeDateISO(0);
@@ -87,7 +79,7 @@ function renderTodayWorkouts(userWorkouts, currentUser) {
   });
 }
 
-// Update a workout status to Completed and refresh the dashboard view.
+
 function markWorkoutCompleted(workoutId, currentUser) {
   const workouts = getStorageItem("workouts", []);
   const target = workouts.find((w) => w.id === workoutId && w.userId === currentUser.id);
@@ -98,7 +90,7 @@ function markWorkoutCompleted(workoutId, currentUser) {
   refreshDashboard(currentUser);
 }
 
-// Draw a 6-week completed workouts bar chart using inline SVG elements.
+
 function renderWeeklySvgChart(userWorkouts) {
   const counts = [0, 0, 0, 0, 0, 0];
   const labels = ["W-5", "W-4", "W-3", "W-2", "Last", "This"];
@@ -122,8 +114,7 @@ function renderWeeklySvgChart(userWorkouts) {
   document.getElementById("weekly-chart").innerHTML = "<svg viewBox='0 0 430 185'>" + bars + "</svg>";
 }
 
-/* ===== Weight History ===== */
-// Render the sorted table of past weight entries for the logged-in user.
+
 function renderWeightHistory(userWeights) {
   const tbody = document.getElementById("weight-history-body");
   if (userWeights.length === 0) {
@@ -135,7 +126,7 @@ function renderWeightHistory(userWeights) {
   }).join("");
 }
 
-// Validate and save a new weight entry, updating user profile weight if newest.
+
 function handleWeightSubmit(event, currentUser) {
   event.preventDefault();
   const dateVal = document.getElementById("weight-date").value;
@@ -159,7 +150,7 @@ function handleWeightSubmit(event, currentUser) {
   refreshDashboard(getCurrentUser());
 }
 
-// Load latest user data and redraw all dashboard sections.
+
 function refreshDashboard(user) {
   const workouts = getStorageItem("workouts", []).filter((w) => w.userId === user.id);
   const weights = getStorageItem("weights", [])
@@ -172,7 +163,7 @@ function refreshDashboard(user) {
   renderWeightHistory(weights);
 }
 
-// Initialize dashboard page on DOM ready with member role protection.
+
 document.addEventListener("DOMContentLoaded", () => {
   const currentUser = requireRole(["member"]);
   if (!currentUser) return;
