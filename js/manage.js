@@ -1,14 +1,9 @@
-/*
- * File: js/manage.js
- * Purpose: Powers staff member-workout oversight and admin-only user management controls.
- * Used by: manage.html
- */
+
 
 let managerUser = null;
 let selectedMemberId = null;
 
-/* ===== Staff & Admin: Member Directory & Workouts ===== */
-// Render clickable list of members filtered by search input.
+
 function renderMembersList() {
   const query = document.getElementById("member-search").value.trim().toLowerCase();
   const members = getStorageItem("users", []).filter((u) => {
@@ -31,7 +26,7 @@ function renderMembersList() {
   });
 }
 
-// Select a member and display their recent workouts with status dropdowns.
+
 function selectMember(memberId) {
   selectedMemberId = memberId;
   const users = getStorageItem("users", []);
@@ -58,7 +53,7 @@ function selectMember(memberId) {
   });
 }
 
-// Save a member's updated workout status to localStorage.
+
 function updateMemberWorkoutStatus(workoutId, newStatus) {
   const workouts = getStorageItem("workouts", []);
   const target = workouts.find((w) => w.id === workoutId);
@@ -68,8 +63,7 @@ function updateMemberWorkoutStatus(workoutId, newStatus) {
   showToast("Workout status updated to " + newStatus + ".", false);
 }
 
-/* ===== Admin-Only Controls ===== */
-// Render summary counts and users table exclusively when logged in as admin.
+
 function renderAdminSection() {
   if (managerUser.role !== "admin") return;
   document.getElementById("admin-only-section").classList.remove("hidden");
@@ -82,7 +76,7 @@ function renderAdminSection() {
   bindAdminTableEvents();
 }
 
-// Build HTML for one row of the admin users table, locking self-destructive actions.
+
 function buildAdminUserRow(u) {
   const isSelf = u.id === managerUser.id;
   const roles = ["member", "staff", "admin"];
@@ -97,7 +91,7 @@ function buildAdminUserRow(u) {
     "<button type='button' class='btn btn-danger btn-sm del-user-btn' data-id='" + u.id + "'" + disabledAttr + ">Delete</button></td></tr>";
 }
 
-// Attach admin table listeners for role change, block/unblock, and delete.
+
 function bindAdminTableEvents() {
   document.querySelectorAll(".role-select").forEach((sel) => {
     sel.addEventListener("change", () => changeUserRole(sel.dataset.id, sel.value));
@@ -110,7 +104,7 @@ function bindAdminTableEvents() {
   });
 }
 
-// Change a user's role (admin-only guard prevents unauthorized or self edits).
+
 function changeUserRole(targetId, newRole) {
   if (managerUser.role !== "admin" || targetId === managerUser.id) return;
   const users = getStorageItem("users", []);
@@ -123,7 +117,7 @@ function changeUserRole(targetId, newRole) {
   showToast("Updated role for " + target.name + ".", false);
 }
 
-// Toggle a user's active/blocked status (admin cannot block themselves).
+
 function toggleBlockUser(targetId) {
   if (managerUser.role !== "admin" || targetId === managerUser.id) return;
   const users = getStorageItem("users", []);
@@ -136,7 +130,7 @@ function toggleBlockUser(targetId) {
   showToast(target.name + " is now " + target.status + ".", false);
 }
 
-// Delete a user and their workouts/plans after confirmation (admin cannot delete self).
+
 function deleteUserAccount(targetId) {
   if (managerUser.role !== "admin" || targetId === managerUser.id) return;
   if (!window.confirm("Delete this user and all their workout data?")) return;
@@ -153,7 +147,7 @@ function deleteUserAccount(targetId) {
   showToast("User deleted.", false);
 }
 
-// Initialize management panel with staff/admin role guard.
+
 document.addEventListener("DOMContentLoaded", () => {
   managerUser = requireRole(["staff", "admin"]);
   if (!managerUser) return;
