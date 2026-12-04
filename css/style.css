@@ -1,10 +1,4 @@
-/*
- * File: css/style.css
- * Purpose: Main stylesheet for FitTrack (variables, layout, components, theme, responsive rules).
- * Used by: All pages (index.html, auth.html, dashboard.html, profile.html, workouts.html, planner.html, manage.html).
- */
 
-/* ===== CSS Variables & Theme ===== */
 :root {
   --bg-page: #0f1115;
   --bg-card: #181b22;
@@ -29,7 +23,7 @@
   --radius: 10px;
 }
 
-/* Light theme overrides toggled by body.light-theme */
+
 body.light-theme {
   --bg-page: #f4f6f9;
   --bg-card: #ffffff;
@@ -41,7 +35,7 @@ body.light-theme {
   --accent-text: #ffffff;
 }
 
-/* ===== Base Reset & Animations ===== */
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
@@ -74,7 +68,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus, button:focus, input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* ===== Navbar & Header ===== */
+
 .site-header {
   background-color: var(--bg-card);
   border-bottom: 1px solid var(--border-color);
@@ -103,7 +97,7 @@ a:focus, button:focus, input:focus, select:focus { outline: 2px solid var(--acce
   gap: var(--space-xs);
 }
 
-/* Pseudo-element accent dot before brand name */
+
 .brand::before {
   content: "";
   width: 10px;
@@ -146,7 +140,7 @@ a:focus, button:focus, input:focus, select:focus { outline: 2px solid var(--acce
   cursor: pointer;
 }
 
-/* ===== Typography & Utilities ===== */
+
 h1 { font-size: var(--font-xl); margin-bottom: var(--space-sm); }
 h2 { font-size: var(--font-lg); margin-bottom: var(--space-sm); }
 .muted { color: var(--text-muted); font-size: var(--font-sm); }
@@ -171,7 +165,7 @@ h2 { font-size: var(--font-lg); margin-bottom: var(--space-sm); }
 
 .row-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
 
-/* ===== Cards & Grids ===== */
+
 .card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -186,7 +180,7 @@ h2 { font-size: var(--font-lg); margin-bottom: var(--space-sm); }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
 .stat-value { font-size: 1.75rem; font-weight: 700; color: var(--accent); margin-top: var(--space-xs); }
 
-/* ===== Forms & Validation ===== */
+
 .form-group { margin-bottom: var(--space-sm); display: flex; flex-direction: column; gap: 0.3rem; }
 label { font-size: var(--font-sm); font-weight: 600; }
 
@@ -201,12 +195,12 @@ input, select {
   transition: border-color 0.2s ease;
 }
 
-/* Attribute selector for email inputs */
+
 input[type="email"] { letter-spacing: 0.01em; }
 input.input-error, select.input-error { border-color: var(--danger); }
 .error-text { color: var(--danger); font-size: 0.8rem; min-height: 1rem; }
 
-/* ===== Buttons & Badges ===== */
+
 .btn {
   display: inline-block;
   padding: 0.55rem 1rem;
@@ -238,7 +232,7 @@ input.input-error, select.input-error { border-color: var(--danger); }
 .badge-completed, .badge-active, .badge-normal { background-color: rgba(74, 222, 128, 0.2); color: var(--success); }
 .badge-skipped, .badge-blocked, .badge-obese { background-color: rgba(255, 92, 92, 0.2); color: var(--danger); }
 
-/* ===== Tables ===== */
+
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -250,10 +244,10 @@ table { width: 100%; border-collapse: collapse; min-width: 550px; }
 th, td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border-color); font-size: var(--font-sm); }
 th { background-color: var(--bg-card); color: var(--text-muted); }
 
-/* Zebra striping using :nth-child */
+
 tbody tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.02); }
 
-/* ===== Landing, Auth, Chart & Planner ===== */
+
 .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-lg); align-items: center; margin-bottom: var(--space-lg); }
 .hero-svg { width: 100%; max-width: 420px; justify-self: center; }
 .auth-box { max-width: 520px; margin: 0 auto; }
@@ -273,7 +267,7 @@ tbody tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.02); }
   font-size: var(--font-sm);
 }
 
-/* ===== Footer & Toast ===== */
+
 .site-footer {
   border-top: 1px solid var(--border-color);
   background-color: var(--bg-card);
@@ -302,7 +296,7 @@ tbody tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.02); }
 .toast.show { opacity: 1; }
 .toast.error { background-color: var(--danger); }
 
-/* ===== Responsive Media Queries ===== */
+
 @media (max-width: 900px) {
   .grid-4, .grid-3, .planner-grid { grid-template-columns: repeat(2, 1fr); }
   .hero { grid-template-columns: 1fr; text-align: center; }
