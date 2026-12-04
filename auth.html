@@ -1,8 +1,4 @@
-<!--
-  File: auth.html
-  Purpose: Combined Login and Registration page with two tabs and live form validation.
-  Uses: css/style.css, js/common.js
--->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,7 +17,7 @@
         <button type="button" id="tab-register" class="btn btn-secondary tab-btn">Register</button>
       </div>
 
-      <!-- Login Form -->
+     
       <form id="login-form" novalidate>
         <h1>Welcome Back</h1>
         <p class="muted" style="margin-bottom: 1rem;">
@@ -39,7 +35,7 @@
         <button type="submit" class="btn">Login</button>
       </form>
 
-      <!-- Register Form -->
+      
       <form id="register-form" class="hidden" novalidate>
         <h1>Create Member Account</h1>
         <div class="form-group">
@@ -110,7 +106,7 @@
 
   <script src="js/common.js"></script>
   <script>
-    // Build navbar and open register tab if ?tab=register is in the URL.
+    
     document.addEventListener("DOMContentLoaded", () => {
       buildNavbar("auth.html");
       if (window.location.search.includes("tab=register")) {
