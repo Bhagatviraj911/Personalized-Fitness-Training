@@ -1,11 +1,4 @@
-/*
- * File: js/common.js
- * Purpose: Shared storage helpers, demo data seeding, validation, authentication, role guard, navbar, and theme toggle.
- * Used by: All pages (index.html, auth.html, dashboard.html, profile.html, workouts.html, planner.html, manage.html).
- */
 
-/* ===== Storage & Session Helpers ===== */
-// Read and parse a JSON value from localStorage safely.
 function getStorageItem(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -15,12 +8,12 @@ function getStorageItem(key, fallback) {
   }
 }
 
-// Save a JavaScript value as JSON in localStorage.
+
 function setStorageItem(key, value) {
   localStorage.setItem(key, JSON.stringify(value));
 }
 
-// Get the logged-in user object using sessionStorage id, or null if missing.
+
 function getCurrentUser() {
   try {
     const raw = sessionStorage.getItem("fittrack_session");
@@ -32,19 +25,18 @@ function getCurrentUser() {
   }
 }
 
-// Save logged-in user id and role in sessionStorage, or clear and go to auth.html.
+
 function setSessionUser(user) {
   sessionStorage.setItem("fittrack_session", JSON.stringify({ id: user.id, role: user.role }));
 }
 
-// Clear active session and redirect user to login page.
+
 function logoutUser() {
   sessionStorage.removeItem("fittrack_session");
   window.location.href = "auth.html";
 }
 
-/* ===== Demo Data Seeding ===== */
-// Return local YYYY-MM-DD date shifted by offsetDays from today.
+
 function getRelativeDateISO(offsetDays) {
   const date = new Date();
   date.setDate(date.getDate() + offsetDays);
@@ -53,8 +45,7 @@ function getRelativeDateISO(offsetDays) {
   return date.getFullYear() + "-" + m + "-" + d;
 }
 
-// Create default accounts, sample workouts, and weights on first load.
-// Note: Passwords are stored as plain text ONLY because this is a classroom demo with no server.
+
 function seedDemoData() {
   if (getStorageItem("users", []).length > 0) return;
   setStorageItem("users", [
@@ -80,15 +71,14 @@ function seedDemoData() {
   ]);
 }
 
-/* ===== Validation Rules & Helpers ===== */
-// Regex: 3 to 40 characters containing only letters and spaces.
+
 const NAME_REGEX = /^[A-Za-z ]{3,40}$/;
-// Regex: standard email format with local part, @, domain, and extension.
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// Regex: min 8 chars with 1 lowercase, 1 uppercase, 1 digit, and 1 special character.
+
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
 
-// Show or clear a red validation message below a field.
+
 function setFieldError(inputId, message) {
   const input = document.getElementById(inputId);
   const errorBox = document.getElementById(inputId + "-error");
@@ -97,20 +87,20 @@ function setFieldError(inputId, message) {
   return !message;
 }
 
-// Validate a text input against a regular expression.
+
 function validatePattern(inputId, regex, message) {
   const value = document.getElementById(inputId).value.trim();
   return setFieldError(inputId, regex.test(value) ? "" : message);
 }
 
-// Validate that a numeric input falls inside [min, max].
+
 function validateRange(inputId, min, max, label) {
   const num = Number(document.getElementById(inputId).value);
   const valid = !Number.isNaN(num) && num >= min && num <= max;
   return setFieldError(inputId, valid ? "" : label + " must be between " + min + " and " + max + ".");
 }
 
-// Attach input and blur validation listeners for a map of fieldId -> function.
+
 function bindFormValidation(rulesMap) {
   Object.keys(rulesMap).forEach((fieldId) => {
     const el = document.getElementById(fieldId);
@@ -120,8 +110,7 @@ function bindFormValidation(rulesMap) {
   });
 }
 
-/* ===== Toast, Theme, Badges & Navbar ===== */
-// Return the CSS badge class matching a workout status string.
+
 function getStatusBadgeClass(status) {
   if (status === "Completed") return "badge-completed";
   if (status === "In Progress") return "badge-progress";
@@ -129,7 +118,7 @@ function getStatusBadgeClass(status) {
   return "badge-planned";
 }
 
-// Display a brief feedback toast at the bottom-right corner.
+
 function showToast(message, isError) {
   let toast = document.getElementById("toast");
   if (!toast) {
@@ -143,18 +132,18 @@ function showToast(message, isError) {
   setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
-// Apply saved theme from localStorage on page load.
+
 function applySavedTheme() {
   document.body.classList.toggle("light-theme", localStorage.getItem("fittrack_theme") === "light");
 }
 
-// Toggle light/dark theme and save choice in localStorage.
+
 function toggleTheme() {
   const isLight = document.body.classList.toggle("light-theme");
   localStorage.setItem("fittrack_theme", isLight ? "light" : "dark");
 }
 
-// Build role-based navigation bar into #navbar-container.
+
 function buildNavbar(activePage) {
   const container = document.getElementById("navbar-container");
   if (!container) return;
@@ -175,13 +164,12 @@ function buildNavbar(activePage) {
   if (user) document.getElementById("logout-btn").addEventListener("click", logoutUser);
 }
 
-/* ===== Role Guard & Shared Exercise Fetch ===== */
-// Return default home page for a given user role.
+
 function getHomeForRole(role) {
   return role === "member" ? "dashboard.html" : "manage.html";
 }
 
-// Redirect away if user is logged out, blocked, or lacks an allowed role.
+
 function requireRole(allowedRoles) {
   const user = getCurrentUser();
   if (!user || user.status === "blocked") {
@@ -196,7 +184,7 @@ function requireRole(allowedRoles) {
   return user;
 }
 
-// Fetch exercises JSON with .then() and fall back in .catch() if offline.
+
 function fetchExercises(onSuccess) {
   const fallback = [
     { id: "e1", name: "Push-Ups", muscleGroup: "Chest", difficulty: "beginner", caloriesPerMinute: 7 },
@@ -212,8 +200,6 @@ function fetchExercises(onSuccess) {
     .catch(() => onSuccess(fallback));
 }
 
-/* ===== Auth Page (auth.html) ===== */
-// Toggle between Login and Register tabs and bind validation on auth.html.
 function initAuthPage() {
   const loginForm = document.getElementById("login-form");
   const registerForm = document.getElementById("register-form");
@@ -243,7 +229,7 @@ function initAuthPage() {
   registerForm.addEventListener("submit", handleRegisterSubmit);
 }
 
-// Validate login credentials, block suspended accounts, and redirect by role.
+
 function handleLoginSubmit(event) {
   event.preventDefault();
   const okEmail = validatePattern("login-email", EMAIL_REGEX, "Enter a valid email address.");
@@ -257,7 +243,7 @@ function handleLoginSubmit(event) {
   window.location.href = getHomeForRole(user.role);
 }
 
-// Validate registration inputs, prevent duplicate emails, and save new member.
+
 function handleRegisterSubmit(event) {
   event.preventDefault();
   const checks = [
@@ -292,7 +278,7 @@ function handleRegisterSubmit(event) {
   window.location.href = "dashboard.html";
 }
 
-// Initialize theme, demo data, and auth listeners when DOM loads.
+
 document.addEventListener("DOMContentLoaded", () => {
   applySavedTheme();
   seedDemoData();
