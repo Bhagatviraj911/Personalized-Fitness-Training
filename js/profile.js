@@ -1,11 +1,4 @@
-/*
- * File: js/profile.js
- * Purpose: Manages viewing/updating user profile details, BMI category badge, and daily calorie estimate.
- * Used by: profile.html
- */
 
-/* ===== BMI & Calorie Calculations ===== */
-// Calculate BMI and return its numeric value, category label, and badge class.
 function computeBmi(heightCm, weightKg) {
   const heightMeters = heightCm / 100;
   const bmi = Number((weightKg / (heightMeters * heightMeters)).toFixed(1));
@@ -15,7 +8,7 @@ function computeBmi(heightCm, weightKg) {
   return { bmi: bmi, label: "Obese", badgeClass: "badge-obese" };
 }
 
-// Estimate daily calories: base (weight * 24) + activity offset + goal adjustment.
+
 function computeDailyCalories(weightKg, level, goal) {
   const restingCalories = weightKg * 24;
   let activityBonus = 300;
@@ -28,8 +21,7 @@ function computeDailyCalories(weightKg, level, goal) {
   return Math.round(restingCalories + activityBonus + goalOffset);
 }
 
-/* ===== Profile Form & Display ===== */
-// Fill profile inputs and health summary card from the user object.
+
 function populateProfile(user) {
   document.getElementById("profile-role-label").textContent = "Role: " + user.role.toUpperCase();
   document.getElementById("prof-name").value = user.name;
@@ -42,7 +34,7 @@ function populateProfile(user) {
   updateHealthSummary(user.heightCm, user.weightKg, user.level, user.goal);
 }
 
-// Refresh BMI badge and calorie target preview on the right card.
+
 function updateHealthSummary(heightCm, weightKg, level, goal) {
   const bmiInfo = computeBmi(heightCm, weightKg);
   document.getElementById("prof-bmi-value").textContent = bmiInfo.bmi;
@@ -54,7 +46,7 @@ function updateHealthSummary(heightCm, weightKg, level, goal) {
   document.getElementById("prof-calories-note").textContent = "Based on " + weightKg + " kg, " + level + " activity, and " + goal + " goal.";
 }
 
-// Validate and save updated profile fields to localStorage.
+
 function handleProfileSubmit(event, currentUser) {
   event.preventDefault();
   const checks = [
@@ -85,7 +77,7 @@ function handleProfileSubmit(event, currentUser) {
   showToast("Profile updated successfully.", false);
 }
 
-// Initialize profile page with role check, live validation, and submit listener.
+
 document.addEventListener("DOMContentLoaded", () => {
   const currentUser = requireRole(["member", "staff", "admin"]);
   if (!currentUser) return;
